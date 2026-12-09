@@ -37,6 +37,18 @@ QuestNPC = 447
 
 local BlackPotionRequiredIngredients = IsWarrior() and 12 or 6
 
+local function FormatPotionMessage(t, ev, text)
+    if ev == "Give" or ev == "Undone" then
+        local count = t.QuestItem[1].Count
+        if text:find("%d", 1, true) then
+            return string.format(text, count)
+        end
+        -- Older language packs exported the highlighted count as a literal.
+        return (text:gsub("(\01265523)%d+(\01200000)", "%1" .. count .. "%2", 1))
+    end
+    return text
+end
+
 Greeting{
     "Greetings adventurers! I wasn't sure you would show up, but here you are.",
     "Ah, adventurers, you're back. Any good news?",
@@ -567,6 +579,7 @@ Quest{
     Name            =   "AmberMisc2",
     Branch          =   "",
     Slot            =   D,
+    FormatMessage   =   FormatPotionMessage,
     QuestItem       =
     {
         {200,201,202,203,204, Count = BlackPotionRequiredIngredients}, -- Red
@@ -580,15 +593,15 @@ Quest{
                         "together...\n\n*After a short wait, she returns with a shimmering, \01265523black "..
                         "potion of profound Personality.\01200000*",
         TopicDone   =   false,
-        Give        =   string.format("As an expert alchemist, I specialize in crafting the finest potions, "..
-                                      "including the renowned \01265523Potion of Personality\01200000. "..
-                                      "Provide me with the necessary ingredients, and I'll prepare one for "..
-                                      "you.\n\nI require \01265523%d\01200000 ingredients from each of these "..
-                                      "categories: \01265523red\01200000, \01265523blue\01200000, and "..
-                                      "\01265523yellow\01200000.", BlackPotionRequiredIngredients),
-        Undone      =   string.format("Don't forget, I need \01265523%d\01200000 ingredients from each of "..
-                                      "these categories: \01265523red\01200000, \01265523blue\01200000, and "..
-                                      "\01265523yellow\01200000.", BlackPotionRequiredIngredients),
+        Give        =   "As an expert alchemist, I specialize in crafting the finest potions, "..
+                        "including the renowned \01265523Potion of Personality\01200000. "..
+                        "Provide me with the necessary ingredients, and I'll prepare one for "..
+                        "you.\n\nI require \01265523%d\01200000 ingredients from each of these "..
+                        "categories: \01265523red\01200000, \01265523blue\01200000, and "..
+                        "\01265523yellow\01200000.",
+        Undone      =   "Don't forget, I need \01265523%d\01200000 ingredients from each of "..
+                        "these categories: \01265523red\01200000, \01265523blue\01200000, and "..
+                        "\01265523yellow\01200000.",
     },
     Exp             =   500,
     RewardItem      =   268, -- Pure Personality
@@ -1150,6 +1163,7 @@ NPCTopic{
 Quest{
     Name            =   "AmberMisc1",
     Slot            =   C,
+    FormatMessage   =   FormatPotionMessage,
     QuestItem       =
     {
         {200,201,202,203,204, Count = BlackPotionRequiredIngredients}, -- Red
@@ -1163,16 +1177,16 @@ Quest{
                         "the potion...\n\n*After a brief period, she returns and presents you with a dark, "..
                         "swirling \01265523Potion of Pure Intelligence\01200000.*",
         TopicDone   =   false,
-        Give        =   string.format("I'm not exactly a master alchemist, but I do know how to concoct the "..
-                                      "\"specialty of the house\": the \01265523Potion of Pure "..
-                                      "Intelligence\01200000. If you provide the necessary ingredients, I'll "..
-                                      "be able to brew one for you.\n\nI require \01265523%d\01200000 "..
-                                      "ingredients from each of the following types: \01265523red\01200000, "..
-                                      "\01265523blue\01200000, and "..
-                                      "\01265523yellow\01200000.", BlackPotionRequiredIngredients),
-        Undone      =   string.format("Remember, I need \01265523%d\01200000 ingredients from each of the "..
-                                      "following types: \01265523red\01200000, \01265523blue\01200000, and "..
-                                      "\01265523yellow\01200000.", BlackPotionRequiredIngredients),
+        Give        =   "I'm not exactly a master alchemist, but I do know how to concoct the "..
+                        "\"specialty of the house\": the \01265523Potion of Pure "..
+                        "Intelligence\01200000. If you provide the necessary ingredients, I'll "..
+                        "be able to brew one for you.\n\nI require \01265523%d\01200000 "..
+                        "ingredients from each of the following types: \01265523red\01200000, "..
+                        "\01265523blue\01200000, and "..
+                        "\01265523yellow\01200000.",
+        Undone      =   "Remember, I need \01265523%d\01200000 ingredients from each of the "..
+                        "following types: \01265523red\01200000, \01265523blue\01200000, and "..
+                        "\01265523yellow\01200000.",
     },
     Exp             =   500,
     RewardItem      =   266, -- Pure Intellect

@@ -319,6 +319,24 @@ function TableLoader.ParseFile(opts)
     return true, out
 end
 
+function TableLoader.LocalizeText(name, id, row, fields)
+    local defaults = {}
+    for _, field in ipairs(fields) do
+        local text = row[field]
+        if type(text) == "string" and text ~= "$" and text:find("%S") then
+            defaults[field] = text
+        end
+    end
+    if next(defaults) then
+        local translated = LocalizeAll.AmberTables[name][id](defaults)
+        for field in pairs(defaults) do
+            if type(translated[field]) == "string" then
+                row[field] = translated[field]
+            end
+        end
+    end
+end
+
 function TableLoader.ParseCSV(valueType, separator)
 
     local sep = separator or ","

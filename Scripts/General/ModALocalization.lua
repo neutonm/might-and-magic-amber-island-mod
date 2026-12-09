@@ -80,6 +80,62 @@ ModTxt                  = LocalizeAll{
     GEndgamePopupSign   = "- Henrik Chukhran, Creator of Amber Island.",
 }
 
+FountainTxt                     = LocalizeAll{
+
+    FtTypeFountain              = "Fountain",
+    FtTypeWell                  = "Well",
+    FtTypeSpring                = "Spring",
+    FtTypePool                  = "Pool",
+    FtTypeBasin                 = "Basin",
+    FtTypeShrine                = "Shrine",
+    FtTypeAltar                 = "Altar",
+
+    FtTypeSphere                = "Sphere",
+    FtTypeMagicalSphere         = "Magical Sphere",
+
+    FtVerbDrink                 = "Drink from the %s",
+    FtVerbUse                   = "Use the %s",
+    FtVerbPray                  = "Pray at the %s",
+    FtVerbTouch                 = "Touch the %s",
+
+    FtUsesLeft                  = "%s (%d uses left)",
+    FtRefreshing                = "Refreshing!",
+    FtTemp                      = "(Temporary)",
+    FtPermanent                 = "(Permanent)",
+
+    FtRestoreHPSP               = "+%d HP & SP restored",
+    FtRestoreHP                 = "+%d HP restored",
+    FtRestoreSP                 = "+%d SP restored",
+
+    FtRestoreShortHPSP          = "+%d HP/SP",
+    FtHP                        = "+%d HP",
+    FtSP                        = "+%d SP",
+
+    FtNameHP                    = "HP",
+    FtNameSP                    = "SP",
+    FtNameAC                    = "AC",
+
+    FtNameFireRes               = "Fire Resistance",
+    FtNameAirRes                = "Air Resistance",
+    FtNameWaterRes              = "Water Resistance",
+    FtNameEarthRes              = "Earth Resistance",
+    FtNameSpiritRes             = "Spirit Resistance",
+    FtNameMindRes               = "Mind Resistance",
+    FtNameBodyRes               = "Body Resistance",
+    FtNameLightRes              = "Light Resistance",
+    FtNameDarkRes               = "Dark Resistance",
+
+    FtElemRes                   = "Elemental Resistance",
+    FtElemResBonus              = "Elemental Resistance",
+    FtSelfRes                   = "Self Resistance",
+    FtSelfResBonus              = "Self Resistance",
+
+    FtNameGold                  = "Gold",
+    FtNameExp                   = "Experience",
+    FtNameSkillPoints           = "Skill Points",
+    FtNameLevel                 = "Level",
+}
+
 MercTxt                     = LocalizeAll{
     MMercFight              = "Fight",
     MMercDefaultAbout       = "I'm tough and rough.",
@@ -105,10 +161,21 @@ MercTxt                     = LocalizeAll{
                               "You have my allegiance for \01265523%s\01200000 summons each day, ready to stand by your side!\n\n"..
                               "Upgrades: \n	008* Hit Points:	160%d/3\n	008* Armor Class:	160%d/3\n	008* Level:	160%d/3\n%s%s	008* Summons:	160%d/3",
 
+    MMercUpgradeHP          = "Hit Points",
+    MMercUpgradeLevel       = "Level",
+    MMercUpgradeSummons     = "Summons",
+    MMercUpgradeDamage      = "Damage",
+    MMercUpgradeArmor       = "Armor",
+    MMercUpgradeMaxed       = "Maxed",
+    MMercUpgradeTopic       = "%s (%d/%d) \01265523(%s)",
+    MMercGoldPrice          = "%dg",
+    MMercGuildPriceTopic    = "%s: %s (%dg)",
+
     MMercGuildBack          = "Back",
     MMercGuildNext          = "Next",
     MMercGuildPrevious      = "Previous",
     MMercGuildAbout         = "About",
+    MMercGuildEmpty         = "It appears we are currently short on mercenaries. Come back later.",
     MMercGuildHire          = "Hire",
     MMercGuildRehire        = "Rehire",
     MMercGuildResurrect     = "Resurrect",

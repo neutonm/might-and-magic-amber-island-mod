@@ -197,6 +197,10 @@ function Teacher_ParseTables(Table)
     end
 
     for i = 1, #Table do
+        TableLoader.LocalizeText("Teachers", Table[i].ID, Table[i], {
+            "TxtMasterDes", "TxtRecommendDes", "Autonote", "TxtSkillLearned",
+            "TxtSkillKnown", "TxtNoGold", "TxtWrongClass",
+        })
         Table[i].Skill       = ResolveSkill(Table[i].Skill)         or STeacher.Skill
         Table[i].Mastery     = ResolveMastery(Table[i].Mastery)     or STeacher.Mastery
         Table[i].Autonote    = ProcessEscapes(Table[i].Autonote or "")

@@ -32,12 +32,12 @@ local function Merc_NPCTopicGetUpgrade(Merc, t)
     local Price     = Merc_GetUpgradePrice(Merc, t.UpgradeType)
 
     if Level >= const.Mercenary.UpgradeLimit then
-        Price = "Maxed"
+        Price = MercTxt.MMercUpgradeMaxed
     else
-        Price = tostring(Price).."g"
+        Price = string.format(MercTxt.MMercGoldPrice, Price)
     end
 
-    return string.format("%s (%d/3) \01265523(%s)", t.UpgradeName, Level, Price) 
+    return string.format(MercTxt.MMercUpgradeTopic, t.UpgradeName, Level, const.Mercenary.UpgradeLimit, Price)
 end
 
 local function Merc_NPCTopicUpgradeDone(Merc, t)
@@ -437,15 +437,15 @@ local function NPCMercDeclare(Merc)
     }
 
     -- Actual Upgrades
-    NPCTopicUpgradeConfirm{Branch = "UpgradeCommon", UpgradeType = const.Mercenary.UpgradeType.HP, UpgradeName = "Hit Points", Slot = A }
-    NPCTopicUpgradeConfirm{Branch = "UpgradeCommon", UpgradeType = const.Mercenary.UpgradeType.Level, UpgradeName = "Level" }
-    NPCTopicUpgradeConfirm{Branch = "UpgradeCommon", UpgradeType = const.Mercenary.UpgradeType.Charges, UpgradeName = "Summons" }
+    NPCTopicUpgradeConfirm{Branch = "UpgradeCommon", UpgradeType = const.Mercenary.UpgradeType.HP, UpgradeName = MercTxt.MMercUpgradeHP, Slot = A }
+    NPCTopicUpgradeConfirm{Branch = "UpgradeCommon", UpgradeType = const.Mercenary.UpgradeType.Level, UpgradeName = MercTxt.MMercUpgradeLevel }
+    NPCTopicUpgradeConfirm{Branch = "UpgradeCommon", UpgradeType = const.Mercenary.UpgradeType.Charges, UpgradeName = MercTxt.MMercUpgradeSummons }
     NPCTopicUpgradeBack{Branch = "UpgradeCommon" }
 
-    NPCTopicUpgradeConfirm{Branch = "UpgradeOffense", UpgradeType = const.Mercenary.UpgradeType.MeleeDamage, UpgradeName = "Damage", Slot = A }
+    NPCTopicUpgradeConfirm{Branch = "UpgradeOffense", UpgradeType = const.Mercenary.UpgradeType.MeleeDamage, UpgradeName = MercTxt.MMercUpgradeDamage, Slot = A }
     NPCTopicUpgradeBack{Branch = "UpgradeOffense" }
 
-    NPCTopicUpgradeConfirm{Branch = "UpgradeDefense", UpgradeType = const.Mercenary.UpgradeType.AC, UpgradeName = "Armor", Slot = A }
+    NPCTopicUpgradeConfirm{Branch = "UpgradeDefense", UpgradeType = const.Mercenary.UpgradeType.AC, UpgradeName = MercTxt.MMercUpgradeArmor, Slot = A }
     NPCTopicUpgradeBack{Branch = "UpgradeDefense" }
 end
 

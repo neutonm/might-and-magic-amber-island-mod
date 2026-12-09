@@ -32,7 +32,6 @@ Overview:
 
 
 Todo:
-    - Find the way to localize UserStatusMsg
 
 --]]
 
@@ -182,7 +181,7 @@ end
 
 function Fountain_ParseTables(Table)
 
-    return TableLoader.ParseFile{
+    local ok, result = TableLoader.ParseFile{
         Path            = "Data/Tables/FountainsAndAltars.txt",
         Schema          = SFountainSchema,
         Defaults        = SFountain,
@@ -190,6 +189,12 @@ function Fountain_ParseTables(Table)
         KeyField        = "ID",
         DetectDuplicates= true,
     }
+    if ok then
+        for _, row in ipairs(Table) do
+            TableLoader.LocalizeText("FountainsAndAltars", row.ID, row, {"UserStatusMsg", "UserStatusMsgW", "Autonote"})
+        end
+    end
+    return ok, result
 end
 
 ------------------------------------------------------------------------------
@@ -198,61 +203,6 @@ end
 
 local FOUNTAIN_TEMPBIT_BASE     = 1
 local FOUNTAIN_TEMPBIT_MAX      = 32
-
-local FountainTxt               = LocalizeAll{
-
-    FtTypeFountain              = "Fountain",
-    FtTypeWell                  = "Well",
-    FtTypeSpring                = "Spring",
-    FtTypePool                  = "Pool",
-    FtTypeBasin                 = "Basin",
-    FtTypeShrine                = "Shrine",
-    FtTypeAltar                 = "Altar",
-
-    FtTypeSphere                = "Sphere",
-    FtTypeMagicalSphere         = "Magical Sphere",
-
-    FtVerbDrink                 = "Drink from the %s",
-    FtVerbUse                   = "Use the %s",
-    FtVerbPray                  = "Pray at the %s",
-    FtVerbTouch                 = "Touch the %s",
-
-    FtRefreshing                = "Refreshing!",
-    FtTemp                      = "(Temporary)",
-    FtPermanent                 = "(Permanent)",
-
-    FtRestoreHPSP               = "+%d HP & SP restored",
-    FtRestoreHP                 = "+%d HP restored",
-    FtRestoreSP                 = "+%d SP restored",
-
-    FtRestoreShortHPSP          = "+%d HP/SP",
-    FtHP                        = "+%d HP",
-    FtSP                        = "+%d SP",
-
-    FtNameHP                    = "HP",
-    FtNameSP                    = "SP",
-    FtNameAC                    = "AC",
-
-    FtNameFireRes               = "Fire Resistance",
-    FtNameAirRes                = "Air Resistance",
-    FtNameWaterRes              = "Water Resistance",
-    FtNameEarthRes              = "Earth Resistance",
-    FtNameSpiritRes             = "Spirit Resistance",
-    FtNameMindRes               = "Mind Resistance",
-    FtNameBodyRes               = "Body Resistance",
-    FtNameLightRes              = "Light Resistance",
-    FtNameDarkRes               = "Dark Resistance",
-
-    FtElemRes                   = "Elemental Resistance",
-    FtElemResBonus              = "Elemental Resistance",
-    FtSelfRes                   = "Self Resistance",
-    FtSelfResBonus              = "Self Resistance",
-
-    FtNameGold                  = "Gold",
-    FtNameExp                   = "Experience",
-    FtNameSkillPoints           = "Skill Points",
-    FtNameLevel                 = "Level",
-}
 
 local EffectDisplayNames        = {
     HP                          = FountainTxt.FtNameHP,
@@ -773,7 +723,7 @@ function Fountain_GetHint(fountain)
                     usesLeft = 0
                 end
 
-                hint = string.format("%s (%d uses left)", hint, usesLeft)
+                hint = string.format(FountainTxt.FtUsesLeft, hint, usesLeft)
             end
         end
     end

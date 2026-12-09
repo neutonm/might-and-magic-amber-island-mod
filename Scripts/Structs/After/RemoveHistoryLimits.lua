@@ -40,46 +40,7 @@ mem.ExtendGameStructure{'HistoryTxt', Size = 12,
 }
 Game.HistoryTxt.SetHigh(HistoryLimit)
 
-local function ParseHistoryTxt(s)
-    local rows, row, field, quoted = {}, {}, {}, false
-    local i, n = 1, #s
-    while i <= n do
-        local ch = s:sub(i, i)
-        if quoted then
-            if ch == '"' then
-                if s:sub(i + 1, i + 1) == '"' then
-                    field[#field + 1] = ch
-                    i = i + 1
-                else
-                    quoted = false
-                end
-            else
-                field[#field + 1] = ch
-            end
-        elseif ch == '"' and #field == 0 then
-            quoted = true
-        elseif ch == "\t" then
-            row[#row + 1], field = table.concat(field), {}
-        elseif ch == "\r" or ch == "\n" then
-            row[#row + 1], field = table.concat(field), {}
-            if ch == "\r" and s:sub(i + 1, i + 1) == "\n" then
-                i = i + 1
-            end
-            if row[1] ~= nil and not (#row == 1 and row[1] == "") then
-                rows[#rows + 1] = row
-            end
-            row = {}
-        else
-            field[#field + 1] = ch
-        end
-        i = i + 1
-    end
-    row[#row + 1] = table.concat(field)
-    if row[1] ~= nil and not (#row == 1 and row[1] == "") then
-        rows[#rows + 1] = row
-    end
-    return rows
-end
+local ParseHistoryTxt = require("ModEventText").ParseRows
 
 local function LoadHistoryTxtString()
     local ok, s = pcall(Game.LoadTextFileFromLod, "HISTORY.txt")

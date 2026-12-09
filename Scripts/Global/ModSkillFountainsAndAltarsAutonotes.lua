@@ -9,7 +9,7 @@ for i = 1, #FountainsAndAltarsDB do
         local autonoteText = Fountain_GetAutonoteText(FountainsAndAltarsDB[i])
 
         if autonoteText ~= nil and autonoteText:match("^%s*(.-)%s*$") ~= "" then
-            Autonote(autonoteId, 1, autonoteText)
+            Autonote(autonoteId, 1, autonoteText, false)
         end
     end
 end

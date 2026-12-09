@@ -148,5 +148,6 @@ function events.InternalBeforeLoadMap(WasInGame, WasLoaded)
         else
             UnloadHardcoreStuff()
         end
+        events.AmberDifficultyTablesLoaded()
     end
 end

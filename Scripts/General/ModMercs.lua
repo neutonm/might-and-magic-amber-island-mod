@@ -410,6 +410,11 @@ function Merc_ParseDamageString(damageString)
 end
 
 -- @todo Rework/Finish
+function Merc_GetDisplayName(Merc)
+    local name = Game.NPCDataTxt[Merc.NPC_ID].Name
+    return name ~= "" and name or Merc.Name
+end
+
 function Merc_ShowInfo(Merc)
 
     local MercSaveData      = Merc_GetSaveDataByID(Merc.NPC_ID)
@@ -444,7 +449,7 @@ function Merc_ShowInfo(Merc)
     end
 
     local Output = string.format(MercTxt.MMercInfo,
-                            Merc.Name, level, hp, ac, meleeStr, rangedStr, fightsLeft,
+                            Merc_GetDisplayName(Merc), level, hp, ac, meleeStr, rangedStr, fightsLeft,
                             UpgradeHPLevel, UpgradeACLevel, UpgradeMonLevel, meleeUpdStr, rangedUpdStr, UpgradeSumLevel)
 
     Message(Output)
@@ -527,7 +532,6 @@ function Merc_ParseCredentials(Table)
     local ok = TableLoader.ParseFile{
         Path             = "Data/Tables/MercCredentials.txt",
         Schema           = SMercCredentialsSchema,
-        Defaults         = SMercCredentials,
         Out              = CredentialsTable,
         KeyField         = "Name",
         DetectDuplicates = true,
@@ -542,6 +546,10 @@ function Merc_ParseCredentials(Table)
 
         for j = 1, #Table do
             if Table[j] ~= nil and Table[j].Name == cred.Name then
+                TableLoader.LocalizeText("MercCredentials", Table[j].StringID, cred, {
+                    "TextAbout", "TextHired", "TextGreeting", "TextFightTired",
+                    "TextSpecial", "TextFireAttempt", "TextFireCancel",
+                })
                 Table[j].Credentials = table.copy(SMercCredentials)
 
                 Table[j].Credentials.PriceHire       = cred.PriceHire       or SMercCredentials.PriceHire

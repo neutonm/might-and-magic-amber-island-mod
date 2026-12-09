@@ -640,14 +640,16 @@ end
 local RegNotes = {}
 local ClearRegNotes = || RegNotes = {}
 
-local function RegisterAutonote(t)
+local function RegisterAutonote(t, localize)
 	if ClearRegNotes then
 		events.LeaveGame, ClearRegNotes = ClearRegNotes, nil
 	end
 	local name = t.Name
 	assert(not RegNotes[name], 'autonote with this name already exists')
 	RegNotes[name] = t
-	t.Text = LocalizeAll.Autonotes{[name] = t.Text}[name]
+	if localize ~= false then
+		t.Text = LocalizeAll.Autonotes{[name] = t.Text}[name]
+	end
 end
 
 local function DoFindAutonote(name, must)
@@ -676,7 +678,7 @@ function GetLocalName(name, lev)
 end
 
 -- Creates a named autonote. To operate on global named autonotes, use ":" at the beginning of its name.
-function Autonote(name, cat, text)
+function Autonote(name, cat, text, localize)
 	local t = {
 		Name = GetLocalName(name, 2),
 		Category = cat,
@@ -684,7 +686,7 @@ function Autonote(name, cat, text)
 	}
 	vars.Autonotes = vars.Autonotes or {}
 	table.copy(AutonoteProto, t, true)
-	RegisterAutonote(t)
+	RegisterAutonote(t, localize)
 	AutoAutonote(t, t.Text)
 	return t
 end
@@ -1209,7 +1211,8 @@ function Quest(t)
 			t:AddAutonote()
 		end
 		if t.Texts[ev] then
-			Message(t.Texts[ev])
+			local text = t.Texts[ev]
+			Message(t.FormatMessage and t:FormatMessage(ev, text) or text)
 		end
 		if t[ev] then
 			t[ev](t)

@@ -23,7 +23,7 @@ local function Merc_NPCTopicGuildmasterDeclare()
                                 if #vars.MercNPCAvailableList > 0 then
                                     SetBranch(t)
                                 else
-                                    Message("It appears we are currently short on mercenaries. Come back later.")
+                                    Message(MercTxt.MMercGuildEmpty)
                                 end
                             end,
         Texts           =
@@ -95,7 +95,7 @@ local function Merc_NPCTopicGuildmasterDeclare()
             Slot            =   A,
             Branch          =   CTopic,
             GetTopic        =   function(t)
-                                    return MercTxt.MMercGuildAbout..": "..Merc.Name
+                                    return MercTxt.MMercGuildAbout..": "..Merc_GetDisplayName(Merc)
                                 end,
             CanShow         =   IsAvailable,
             Ungive          =   function(t)
@@ -108,11 +108,11 @@ local function Merc_NPCTopicGuildmasterDeclare()
             Slot            =   B,
             Branch          =   CTopic,
             GetTopic        =   function(t)
-                                    local MercName  = Merc.Name
+                                    local MercName  = Merc_GetDisplayName(Merc)
                                     local MercPrice = Merc.Credentials.PriceHire
                                     t.QuestGold     = MercPrice
 
-                                    return MercTxt.MMercGuildHire..": "..MercName.."("..MercPrice.."g)"
+                                    return string.format(MercTxt.MMercGuildPriceTopic, MercTxt.MMercGuildHire, MercName, MercPrice)
                                 end,
             Texts           =   {
                 Undone      =   GuildMasterNotEnoughGoldStr,
@@ -137,11 +137,11 @@ local function Merc_NPCTopicGuildmasterDeclare()
             Slot            =   B,
             Branch          =   CTopic,
             GetTopic        =   function(t)
-                                    local MercName  = Merc.Name
+                                    local MercName  = Merc_GetDisplayName(Merc)
                                     local MercPrice = Merc.Credentials.PriceReHire
                                     t.QuestGold     = MercPrice
 
-                                    return MercTxt.MMercGuildHire..": "..MercName.."("..MercPrice.."g)"
+                                    return string.format(MercTxt.MMercGuildPriceTopic, MercTxt.MMercGuildRehire, MercName, MercPrice)
                                 end,
             Texts           =   {
                 Undone      =   GuildMasterNotEnoughGoldStr,
@@ -166,11 +166,11 @@ local function Merc_NPCTopicGuildmasterDeclare()
             Slot            =   B,
             Branch          =   CTopic,
             GetTopic        =   function(t)
-                                    local MercName  = Merc.Name
+                                    local MercName  = Merc_GetDisplayName(Merc)
                                     local MercPrice = Merc.Credentials.PriceResurrect
                                     t.QuestGold     = MercPrice
 
-                                    return MercTxt.MMercGuildResurrect..": "..MercName.."("..MercPrice.."g)"
+                                    return string.format(MercTxt.MMercGuildPriceTopic, MercTxt.MMercGuildResurrect, MercName, MercPrice)
                                 end,
             Texts           =   {
                 Done        =   "Lost the mercenary, have you? No matter. With a bit of magic and the right price, I can have him standing, ready for battle once again, right here, right now.",
