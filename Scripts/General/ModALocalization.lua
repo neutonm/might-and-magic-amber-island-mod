@@ -9,66 +9,72 @@ Variable name suffix meanings:
 ]]
 
 ModTxt                  = LocalizeAll{
-    CNull               = " ",
+    CNull                       = " ",
 
-    CDoor               = "Door",
-    CDoubleDoor         = "Double Door",
-    CChest              = "Chest",
-    CLever              = "Lever",
-    CSwitch             = "Switch",
-    CButton             = "Button",
-    CLift               = "Lift",
-    CKeyhole            = "Keyhole",
-    CLockedDoor         = "The Door Is Locked",
-    CLockedChest        = "The Chest Is Locked",
+    CDoor                       = "Door",
+    CDoubleDoor                 = "Double Door",
+    CChest                      = "Chest",
+    CLever                      = "Lever",
+    CSwitch                     = "Switch",
+    CButton                     = "Button",
+    CLift                       = "Lift",
+    CKeyhole                    = "Keyhole",
+    CLockedDoor                 = "The Door Is Locked",
+    CLockedChest                = "The Chest Is Locked",
 
-    CFurniture          = "Furniture",
-    CBookcase           = "Bookcase",
-    CCabinet            = "Cabinet",
-    CWineRack           = "Wine Rack",
+    CFurniture                  = "Furniture",
+    CBookcase                   = "Bookcase",
+    CCabinet                    = "Cabinet",
+    CWineRack                   = "Wine Rack",
 
-    CFountain           = "Fountain",
-    CDrinkFountain      = "Drink from the Fountain",
-    CRefreshing         = "Refreshing",
-    CNotRefreshing      = "Not Very Refreshing",
+    CFountain                   = "Fountain",
+    CDrinkFountain              = "Drink from the Fountain",
+    CRefreshing                 = "Refreshing",
+    CNotRefreshing              = "Not Very Refreshing",
 
-    CTeleport           = "Teleportation Pedestal",
-    CTeleportPlatform   = "Teleportation Platform",
-    CPortalActivated    = "Portal Is Activated",
+    CTeleport                   = "Teleportation Pedestal",
+    CTeleportPlatform           = "Teleportation Platform",
+    CPortalActivated            = "Portal Is Activated",
 
-    CSafeRoom           = "Safe Room",
-    CLeaveDungeon       = "Leave Dungeon",
-    CEnter              = "Enter",
-    CExit               = "Leave",
+    CSafeRoom                   = "Safe Room",
+    CLeaveDungeon               = "Leave Dungeon",
+    CEnter                      = "Enter",
+    CExit                       = "Leave",
 
-    CHole               = "Hole",
-    CNothing            = "Nothing Happens",
+    CHole                       = "Hole",
+    CNothing                    = "Nothing Happens",
 
-    CGoldVein           = "Gold Vein",
+    CGoldVein                   = "Gold Vein",
 
-    CResidence          = "Residence",
-    CHouse              = "House",
-    CTent               = "Tent",
+    CResidence                  = "Residence",
+    CHouse                      = "House",
+    CTent                       = "Tent",
 
-    CStatue             = "Statue",
-    CAltar              = "Altar",
+    CStatue                     = "Statue",
+    CAltar                      = "Altar",
 
-    CTree               = "Tree",
-    CFlower             = "Flower",
+    CTree                       = "Tree",
+    CFlower                     = "Flower",
 
-    CBoat               = "Boat",
+    CBoat                       = "Boat",
 
-    CWell               = "Well",
-    CDrinkWell          = "Drink from the Well",
+    CWell                       = "Well",
+    CDrinkWell                  = "Drink from the Well",
 
-    CTrigger            = "Trigger",
-    CVault              = "Vault",
+    CTrigger                    = "Trigger",
+    CVault                      = "Vault",
 
-    CSuccessDisarm      = "You Successfully disarm the trap",
+    CSuccessDisarm              = "You Successfully disarm the trap",
 
-    CNeedTeleportItem   = "You need teleportation stone.",
+    CNeedTeleportItem           = "You need teleportation stone.",
 
-    CAlreadyPressed     = "Somebody already pressed the button!",
+    CAlreadyPressed             = "Somebody already pressed the button!",
+
+    GDifficultyChoose           = "Choose Difficulty",
+    GDifficultyAdventurer       = "Adventurer",
+    GDifficultyWarrior          = "Warrior",
+    GDifficultyAdventurerText   = "For casual players who have experienced at least one or two of the original adventures.",
+    GDifficultyWarriorText      = "For true veterans of the series who no longer find the original adventures challenging.",
 
     -- Endgame victory screen and the message box shown after it.
     GEndgameScreen      = "Splendid work! By sword or pact, you have broken Magnus's hold on Amber Island and "..
