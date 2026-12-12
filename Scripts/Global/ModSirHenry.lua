@@ -152,7 +152,7 @@ NPCTopic{
     Text        =   "Special thanks to those who contributed their time, " ..
                     "skills, and knowledge to the project:\n\n" ..
                     "eksekk - for technical assistance.\n" ..
-                    "DaveHer - for technical support and his wonderful " ..
+                    "DaveHern - for technical support and his wonderful " ..
                     "overhaul mods.\n" ..
                     "Bademus Octavian Juvenal - for concept and fan art.\n" ..
                     "DMStaley - for text reviews, contributions, testing, " ..
