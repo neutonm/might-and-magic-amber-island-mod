@@ -4,7 +4,7 @@ Author:         Henrik Chukhran, 2022 - 2026
 ]]
 
 local SpriteEvents      = 20000
-local TrashHeapHint     = Game.DecListBin[Game.LoadDecSprite("dec10")]
+local TrashHeapId       = Game.LoadDecSprite("dec10")
 local TrashHeapSprites  = {
     dec01 = true,
     dec10 = true,
@@ -18,8 +18,6 @@ local ChallengePedestal  = {
 }
 
 local FruitPlate        = "dec08"
-
-TrashHeapHint = TrashHeapHint.GameName:gsub("^%l", string.upper)
 
 local function NullEvent(EvtId)
     -- No bonuses or disease checks in Amber Island
@@ -37,11 +35,20 @@ end
 ------------------------------------------------------------------------------
 
 function events.LoadMap()
+    -- The engine uses GameName for passive hints. Outdoor maps reload this table.
+    for _, dec in Game.DecListBin do
+        local name = dec.GameName
+        if name:match("^%l") then
+            dec.GameName = name:gsub("^%l", string.upper)
+        end
+    end
+
+    local trashHeapHint = Game.DecListBin[TrashHeapId].GameName
     for i, a in Map.Sprites do
 
         if not a.IsUniqueEvent then
             if TrashHeapSprites[a.DecName] then
-                InitSprite(i, a, NullEvent, TrashHeapHint)
+                InitSprite(i, a, NullEvent, trashHeapHint)
             elseif ChallengePedestal[a.DecName] then
                 InitSprite(i, a)
             elseif a.DecName == FruitPlate then
