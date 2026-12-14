@@ -142,6 +142,9 @@ end
 
 events.DataTablesLoaded = ApplyDecorationNames
 
+-- Outdoor maps reload DecListBin. Restore labels before ModSpriteEvents builds hints.
+events.BeforeLoadMapScripts = ApplyDecorationNames
+
 function events.AmberDifficultyTablesLoaded()
     ApplyText("monsters.txt")
     ApplyText("mapstats.txt")
