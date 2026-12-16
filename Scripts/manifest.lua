@@ -7,5 +7,5 @@ return {
     version = "v1.1.1",
     author  = "Henrik Chukhran",
     website = "https://mightandmagicmod.com",
-    updated = "2026.08.01"
+    updated = "16.12.2026"
 }
