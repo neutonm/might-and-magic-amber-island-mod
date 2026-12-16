@@ -141,7 +141,7 @@ NPCTopic{
                     "Very special thanks to Alkapivo for her long-standing " ..
                     "support, unwavering belief in the project, dedication, " ..
                     "and continuous encouragement.\n\n" ..
-                    "Special mention to Iraklii Ebarashvili, Wardens of Chaos developer, for his long-time " ..
+                    "Special mention to Irakli Elizbarashvili, Wardens of Chaos developer, for his long-time " ..
                     "support and friendship."
 }
 
