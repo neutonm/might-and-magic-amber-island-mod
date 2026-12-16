@@ -40,7 +40,7 @@ mem.ExtendGameStructure{'HistoryTxt', Size = 12,
 }
 Game.HistoryTxt.SetHigh(HistoryLimit)
 
-local ParseHistoryTxt = require("ModEventText").ParseRows
+local EventText = require("ModEventText")
 
 local function LoadHistoryTxtString()
     local ok, s = pcall(Game.LoadTextFileFromLod, "HISTORY.txt")
@@ -63,13 +63,12 @@ end
 
 -- The native loader still reads only the original 29 rows. Fill only the
 -- extended rows from the same LOD-backed source after text files are loaded.
-local function LoadExtraHistoryTxt()
-    local s = LoadHistoryTxtString()
+local function LoadExtraRows(s, loaded)
     if not s then
         return
     end
 
-    local rows  = ParseHistoryTxt(s)
+    local rows  = EventText.ParseRows(s)
     local first = rows[1] or {}
     local c1    = (first[1] or ""):lower()
     local c2    = (first[2] or ""):lower()
@@ -89,8 +88,24 @@ local function LoadExtraHistoryTxt()
         local cols      = rows[i]
         local rowIndex  = tonumber(cols[1])
         local index     = rowIndex or (i - start + 1)
-        if index > OriginalHistoryCount and index <= HistoryLimit then
+        if index > OriginalHistoryCount and index <= HistoryLimit and not loaded[index] then
+            loaded[index] = true
             SetHistoryTxtRow(index, cols, rowIndex and 2 or 1)
+        end
+    end
+end
+
+local function LoadExtraHistoryTxt()
+    local loaded = {}
+    LoadExtraRows(LoadHistoryTxtString(), loaded)
+
+    -- A localized Events.lod can shadow the entire file with vanilla rows.
+    -- Supply missing Amber defaults before ModEventLocalization translates them.
+    for id = 30, 34 do
+        if not loaded[id] then
+            local entries = EventText.ReadLodEntries(AppPath .. "Data/new.Events.lod", {["history.txt"] = true})
+            LoadExtraRows(entries["history.txt"], loaded)
+            break
         end
     end
 end
