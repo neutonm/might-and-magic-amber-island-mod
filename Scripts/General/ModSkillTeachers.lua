@@ -913,7 +913,7 @@ function NPCTopicRecommendTeacherBase_GetTopic(t)
 
     local teacherElement = Teacher_FindByNPC(t.RecommendNPC)
 
-    return string.format("Recommend: %s", teacherElement and teacherElement.Name or Game.GlobalTxt[394]) 
+    return string.format(ModTxt.CRecommendTeacher, teacherElement and teacherElement.Name or Game.GlobalTxt[394])
 end
 
 NPCTopicRecommendTeacherBase = {

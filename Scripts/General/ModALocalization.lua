@@ -37,6 +37,8 @@ ModTxt                  = LocalizeAll{
     CPortalActivated            = "Portal Is Activated",
 
     CSafeRoom                   = "Safe Room",
+    CHealParty                  = "Heal party (%d food)",
+    CRecommendTeacher           = "Recommend: %s",
     CLeaveDungeon               = "Leave Dungeon",
     CEnter                      = "Enter",
     CExit                       = "Leave",

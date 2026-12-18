@@ -55,7 +55,7 @@ Greeting{
 NPCTopic{
     Slot        =   A,
     Branch      =   "",
-	GetTopic    =   function(t) return string.format("Heal party (%d food)", GetSafeRoomHealFoodPrice()) end,
+	GetTopic    =   function(t) return string.format(ModTxt.CHealParty, GetSafeRoomHealFoodPrice()) end,
 	Ungive      =   function(t) SafeRoomHealParty() end
 }
 
@@ -68,6 +68,6 @@ Greeting{
 NPCTopic{
     Slot        =   A,
     Branch      =   "",
-	GetTopic    =   function(t) return string.format("Heal party (%d food)", GetSafeRoomHealFoodPrice()) end,
+	GetTopic    =   function(t) return string.format(ModTxt.CHealParty, GetSafeRoomHealFoodPrice()) end,
 	Ungive      =   function(t) SafeRoomHealParty() end
 }
