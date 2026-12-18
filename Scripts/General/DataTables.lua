@@ -28,7 +28,18 @@ local function FixFileTimes()
 	TimesTable = {}
 end
 
-local function DataTable(name, f, checkBin, VeryLazy)
+-- Packaged tables and stale binaries can share a timestamp.
+local function CountDataRows(filename)
+	local rows = -1  -- exclude the header
+	for line in io.lines(filename) do
+		if line ~= "" then
+			rows = rows + 1
+		end
+	end
+	return rows
+end
+
+local function DataTable(name, f, checkBin, VeryLazy, loadedCount)
 	local nameTxt = DataTables.Files[name] or AppPath.."Data/Tables/"..name..'.txt'
 	local nameBin = BinFolder.."d"..name..'.bin'
 	local dir, old = path.dir(nameTxt), errorinfo()
@@ -61,8 +72,10 @@ local function DataTable(name, f, checkBin, VeryLazy)
 	else
 		if checkBin then
 			for _, a in path.find(nameBin) do
-				local t1, t2 = a.LastWriteTimeLow, a.LastWriteTimeHigh
-				time1 = (time2 ~= t2 or time1 ~= t1) and time1
+				if time2 == a.LastWriteTimeHigh and time1 == a.LastWriteTimeLow
+						and (not loadedCount or loadedCount == CountDataRows(nameTxt)) then
+					time1 = nil
+				end
 			end
 		end
 		if time1 then
@@ -95,7 +108,7 @@ local function update()
 	DataTable('Class Starting Skills', DataTables.StartingSkills)
 	DataTable('Class Starting Stats', DataTables.StartingStats)
 	DataTable('House Movies', DataTables.HouseMovies)
-	if DataTable('SFT', DataTables.SFTBin, true) then
+	if DataTable('SFT', DataTables.SFTBin, true, nil, Game.SFTBin.Frames.count) then
 		sameSFT = false
 		DataTables.UpdateSFTGroups()
 		io.save(BinFolder.."dsft.bin", DataTables.STFToBin())
@@ -125,10 +138,10 @@ local function update()
 	if DataTable('ObjList', DataTables.ObjListBin, sameSFT) then
 		SaveBin('objlist', Game.ObjListBin)
 	end
-	if DataTable('MonList', DataTables.MonListBin, sameSFT) then
+	if DataTable('MonList', DataTables.MonListBin, sameSFT, nil, Game.MonListBin.count) then
 		SaveBin('monlist', Game.MonListBin)
 	end
-	if DataTable('Sounds', DataTables.SoundsBin, true) then
+	if DataTable('Sounds', DataTables.SoundsBin, true, nil, Game.SoundsBin.count) then
 		SaveBin('sounds', Game.SoundsBin)
 	end
 	if DataTable('Tile', DataTables.TileBin, true) then
