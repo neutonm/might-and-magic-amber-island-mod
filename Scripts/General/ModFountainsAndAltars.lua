@@ -286,6 +286,16 @@ local function ResolveWarriorValue(normalValue, warriorValue)
     return normalValue
 end
 
+local PrimaryStatTextIds = {
+    Might       = 144,
+    Intellect   = 116,
+    Personality = 163,
+    Endurance   = 75,
+    Accuracy    = 1,
+    Speed       = 211,
+    Luck        = 136,
+}
+
 local function Fountain_GetEffectDisplayName(effect)
 
     local statIndex
@@ -300,6 +310,14 @@ local function Fountain_GetEffectDisplayName(effect)
     end
 
     normalized = effect:gsub("^Base", ""):gsub("Bonus$", "")
+
+    local textId = PrimaryStatTextIds[normalized]
+    if textId and Game.GlobalTxt then
+        local name = Game.GlobalTxt[textId]
+        if name and name ~= "" then
+            return name
+        end
+    end
 
     if const.Stats and const.Stats[normalized] ~= nil and Game.StatsNames then
         statIndex = const.Stats[normalized]
