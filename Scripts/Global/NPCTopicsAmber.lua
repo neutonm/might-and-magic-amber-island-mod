@@ -60,7 +60,7 @@ Quest{
     Branch          =   "",
     Texts           =
     {
-        Topic       =   "Story Quest: Legate",
+        Topic       =   "Story: Legate",
         Give        =   "Many have stood where you stand, seeking to prove themselves. I need more than just "..
                         "willingness; I need proof of capability. I'll give you a chance to prove you're "..
                         "different."..
@@ -92,7 +92,7 @@ Quest{
     Branch          =   "",
     Texts           =
     {
-        Topic       =   "Story Quest: Investigation",
+        Topic       =   "Story: Investigation",
         Give        =   "With your capabilities confirmed, it's time to address a pressing matter:\01265523 "..
                         "locating Archmage Magnus\01200000. His mist machine prevents ships from safely "..
                         "docking at Amber Island, and his goblins have been forcing us to comply with his "..
@@ -127,7 +127,7 @@ Quest{
     Branch          =   "",
     Texts           =
     {
-        Topic       =   "Story Quest: Secret Hideout",
+        Topic       =   "Story: Secret Hideout",
         Give        =   "Excellent work uncovering this letter and confirming the Archmage's absence from his "..
                         "residence. This is significant progress.\n\nWe must press our advantage. The butler, "..
                         "already in our custody, could hold the key to Magnus's hideout. \01265523Interrogate "..
@@ -196,7 +196,7 @@ KillMonstersQuest{
                         end
 }
 .SetTexts{
-    Topic           =   "Story Quest: The Mist",
+    Topic           =   "Story: The Mist",
     Give            =   "You've proven yourselves trustworthy, and frankly, you're the only one who can stand "..
                         "up to Magnus's monsters. We need your help to defeat him. I'm ordering an attack on "..
                         "Castle Amber. Magnus's goblins will easily repel our attack, but our attack will "..
@@ -239,7 +239,7 @@ KillMonstersQuest{
 NPCTopic{
     Slot            =   A,
     Branch          =   "",
-    Topic           =   "Story Quest: The Mist",
+    Topic           =   "Story: The Mist",
     Text            =   "I understand you may need some time to prepare, but every day we spend under "..
                         "Magnus's thumb brings us closer to ruin. As soon as you can, \01265523infiltrate the "..
                         "castle\01200000 and bring this ordeal to a close.\n\n\01265523Find boatmaster Cedrick "..
@@ -256,7 +256,7 @@ NPCTopic{
     Slot            =   A,
     Branch          =   "",
     NewBranch       =   "ArchmageContract",
-    Topic           =   "Story Quest: The Mist",
+    Topic           =   "Story: The Mist",
     Text            =   "*As the heroes approach, Maximus rushes forward with a laugh, throwing his arms "..
                         "around them in an exuberant hug.*"..
                         "\n\n\01265523You did it, you actually did it! The mist machine is destroyed!\01200000 "..
@@ -616,7 +616,7 @@ NPCTeacher(QuestNPC)
 NPCTopic{
     Slot            =   D,
     Branch          =   "",
-    Topic           =   "Story Quest: Legate?",
+    Topic           =   "Story: Legate?",
     Text            =   "Sir Robert? He had more wine than sense last night...\n\n"..
                         "Mumbled something about stepping out to relieve himself and wandered toward the old "..
                         "ruined tower.\n\nHe never came back.",
@@ -2470,7 +2470,7 @@ Quest{
     Slot            =   B,
     Texts           =
     {
-        Topic       =   "Story Quest: Legate",
+        Topic       =   "Story: Legate",
         TopicDone   =   false,
         Done        =   "Upon receiving the letter, Sir Greene's expression is focused and serious. Without "..
                         "uttering a single word, he begins to pen a response, the quill scratching quickly "..
@@ -2493,7 +2493,7 @@ Quest{
     Slot            =   C,
     Texts           =
     {
-        Topic       =   "Story Quest: Legate",
+        Topic       =   "Story: Legate",
         TopicDone   =   false,
         Done        =   "Upon receiving the letter, Sir Greene's expression is focused and serious. "..
                         "Without uttering a single word, he begins to pen a response, the quill scratching "..
@@ -2578,7 +2578,7 @@ Greeting{
 
 NPCTopic{
     Slot            =   A,
-    Topic           =   "Story Quest: Legate?",
+    Topic           =   "Story: Legate?",
     Text            =   "Report? What report... ah. The Mayor.\n\n" ..
                         "*A faint scent of wine lingers.*\n\n" ..
                         "Very well. Assist me back to the camp and you shall have it. ",
@@ -3104,7 +3104,7 @@ NPCTopic{
 
 NPCTopic{
     Slot            =   C,
-    Topic           =   "Story Quest: Investigation?",
+    Topic           =   "Story: Investigation?",
     Text            =   "So, you're treading the path we did? You'll need all the luck you can get. We had a "..
                         "\01265523teleportation stone\01200000, something we used in the residence's western "..
                         "chamber. One of our team went through and vanished.\n\nBut when we fled the "..
@@ -3118,7 +3118,7 @@ Quest{
     Slot            =   C,
     Texts           =
     {
-        Topic       =   "Story Quest: Investigation?",
+        Topic       =   "Story: Investigation?",
         Done        =   "So, you're treading the path we did? You'll need all the luck you can get. Here, "..
                         "take this \01265523teleportation stone\01200000. We used it in the residence's "..
                         "western chamber. One of our team went through and vanished. Perhaps you'll have more "..
@@ -3161,7 +3161,7 @@ Quest{
     Slot            =   B,
     Texts           =
     {
-        Topic       =   "Story Quest: Secret Hideout?",
+        Topic       =   "Story: Secret Hideout?",
         Done        =   "Fine, fine. Magnus does have a \01265523secret hideout\01200000. It's less a home "..
                         "and more a magical lab, where he dabbles in teleportation and other things that "..
                         "involve bending reality. He could be in his bedroom or lost in one of those twisted "..
@@ -3171,7 +3171,11 @@ Quest{
                         "near the \01265523knights' camp in the swamp's southeastern region\01200000 to reach "..
                         "his hideout.\n\nI do hope you have \01265523key\01200000 to his secret hideout - "..
                         "should be somewhere in Archmage's Workshop.",
-        TopicDone   =   false,
+        TopicDone   =   "Story: Secret Hideout?",
+        After       =   "The portal? Look for the \01265523teleportation platform\01200000 by the "..
+                        "\01265523knights' camp in the southeast of the swamp\01200000. Use the medallion "..
+                        "I gave you. And don't forget to bring the \01265523key\01200000 from the Archmage's "..
+                        "Workshop. The medallion gets you there, but it won't open the door."
     },
     NeverGiven      =   true,
     RewardItem      =   796,
@@ -3522,7 +3526,7 @@ Quest{
     BaseName        =   "StoryQuest4",
     Texts           =
     {
-        Topic       =   "Story Quest: Fugitive Butler",
+        Topic       =   "Story: Fugitive Butler",
         Give        =   "Indeed, I served Magnus as his butler. I kept the house and followed his orders, "..
                         "nothing more. I took no part in his schemes, though the mayor refuses to believe it. "..
                         "Before the gods, my conscience is clear.\n\n"..
@@ -3650,7 +3654,7 @@ NPCTopic{
 
 NPCTopic{
     Slot            =   B,
-    Topic           =   "Story Quest: Secret Hideout?",
+    Topic           =   "Story: Secret Hideout?",
     Text            =   "That butler, Barnaby? Pulled the oldest trick in the book. Pretended to be sick, "..
                         "then slipped past the guard and jumped into the sea, \01265523swimming towards port "..
                         "island\01200000. Haven't seen him since.\n\n"..
