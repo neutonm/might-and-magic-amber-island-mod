@@ -832,6 +832,7 @@ NPCTopic{
 -- @todo    for future mm8-like experience, give bonus exlusively to available party heroes. Allow re-usage. Adjust price per person.
 Quest{
     Slot            =   E,
+    Branch          =   "",
     Texts           =
     {
         Topic       =   "Reward: Might/Speed +5",
@@ -852,6 +853,7 @@ Quest{
 
 Quest{
     Slot            =   E,
+    Branch          =   "",
     Texts           =
     {
         Topic       =   "Reward: Might/Speed +6",
