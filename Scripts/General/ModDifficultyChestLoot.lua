@@ -1,6 +1,6 @@
 --[[
 Description:    Difficulty-specific editor chest loot
-Author:         Henrik Chukhran, 2022 - 2026
+Author:         Henrik Chukhran, 2022 - 2027
 ]]
 
 local Bits = const.ChestWarriorItemsBits

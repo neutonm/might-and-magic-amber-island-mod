@@ -1,6 +1,6 @@
 --[[
 Description:    Expert teachers logic: mastery + teaching + 'Teachers' database 
-Author:         Henrik Chukhran, 2022 - 2026
+Author:         Henrik Chukhran, 2022 - 2027
 
 Overview:
     This module implements custom skill teachers for Amber Island (MM7).

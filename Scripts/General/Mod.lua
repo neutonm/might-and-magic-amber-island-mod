@@ -1,6 +1,6 @@
 --[[
 Description:    Global Mod Script
-Author:         Henrik Chukhran, 2022 - 2026
+Author:         Henrik Chukhran, 2022 - 2027
 ]]
 
 -- @todo make a list of travel points and use them instead of MoveTo with magic number arguments

@@ -1,6 +1,6 @@
 --[[
 Description:    Generic table loader
-Author:         Henrik Chukhran, 2022 - 2026
+Author:         Henrik Chukhran, 2022 - 2027
 
 Overview:
     Shared table parser that uses column names instead of fixed indices.

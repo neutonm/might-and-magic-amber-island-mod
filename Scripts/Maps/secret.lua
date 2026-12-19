@@ -1,6 +1,6 @@
 --[[
 Map:    Secret Hideout
-Author: Henrik Chukhran, 2022 - 2026
+Author: Henrik Chukhran, 2022 - 2027
 ]]
 
 Game.MapEvtLines.Count = 0

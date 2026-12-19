@@ -1,6 +1,6 @@
 --[[
 Description:    Add Body resistance to monster disease resistance checks
-Author:         Henrik Chukhran, 2022 - 2026
+Author:         Henrik Chukhran, 2022 - 2027
 ]]
 
 if Game.Version ~= 7 then

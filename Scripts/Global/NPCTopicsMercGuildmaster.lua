@@ -1,6 +1,6 @@
 --[[
 Description:    Mercenary Guildmaster Topic Template,
-Author:         Henrik Chukhran, 2022 - 2026
+Author:         Henrik Chukhran, 2022 - 2027
 ]]
 
 -- @note Declare QuestNPC before usage

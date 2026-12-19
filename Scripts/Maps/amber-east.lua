@@ -1,6 +1,6 @@
 --[[
 Map:    Eastern Amber Island
-Author: Henrik Chukhran, 2022 - 2026
+Author: Henrik Chukhran, 2022 - 2027
 ]]
 
 local TXT = Localize{

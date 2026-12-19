@@ -1,6 +1,6 @@
 --[[
 Description:    Arcomage enhancements
-Author:         Henrik Chukhran, 2022 - 2026
+Author:         Henrik Chukhran, 2022 - 2027
 ]]
 
 -- Enables MMExtension's Arcomage data table/support module.

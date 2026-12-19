@@ -1,6 +1,6 @@
 --[[
 Description:    Mercenary Mechanics,
-Author:         Henrik Chukhran, 2022 - 2026
+Author:         Henrik Chukhran, 2022 - 2027
 
 ToDo:
     - New Upgrade: Special

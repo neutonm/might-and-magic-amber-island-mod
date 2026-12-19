@@ -1,6 +1,6 @@
 --[[
 Description:    Low level hacks and tweaks for Amber Island
-Author:         Henrik Chukhran, 2022 - 2026
+Author:         Henrik Chukhran, 2022 - 2027
 ]]
 
 ------------------------------------------------------------------------------

@@ -1,6 +1,6 @@
 --[[
 Description:    Autonotes for General/ModSkillTeachers.lua
-Author:         Henrik Chukhran, 2022 - 2026
+Author:         Henrik Chukhran, 2022 - 2027
 ]]
 
 for i = 1, #TeachersDB do

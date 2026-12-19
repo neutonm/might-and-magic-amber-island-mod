@@ -1,6 +1,6 @@
 --[[
 Description:    Custom Menu Difficulty Selection
-Author:         Henrik Chukhran, 2022 - 2026
+Author:         Henrik Chukhran, 2022 - 2027
 ]]
 
 local ClickedOnNewGame  = 0

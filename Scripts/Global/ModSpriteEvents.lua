@@ -1,6 +1,6 @@
 --[[
 Description:    Custom events for sprites
-Author:         Henrik Chukhran, 2022 - 2026
+Author:         Henrik Chukhran, 2022 - 2027
 ]]
 
 local SpriteEvents      = 20000

@@ -1,6 +1,6 @@
 --[[
 Description:    Enhanced AI
-Author:         Henrik Chukhran, 2022 - 2026
+Author:         Henrik Chukhran, 2022 - 2027
 
 Adds script-controlled movement and follower behavior for map monsters.
 Used for mercenary-style NPCs, patrol routes, move orders, and simple 

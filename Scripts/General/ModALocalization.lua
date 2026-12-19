@@ -1,6 +1,6 @@
 --[[
 Description:    Global strings datatable for locaization
-Author:         Henrik Chukhran, 2022 - 2026
+Author:         Henrik Chukhran, 2022 - 2027
 
 Variable name suffix meanings:
     - C: Common

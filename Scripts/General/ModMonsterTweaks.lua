@@ -1,6 +1,6 @@
 --[[
 Description:    Various tweaks for monsters
-Author:         Henrik Chukhran, 2022 - 2026
+Author:         Henrik Chukhran, 2022 - 2027
 ]]
 
 function events.AfterLoadMap()

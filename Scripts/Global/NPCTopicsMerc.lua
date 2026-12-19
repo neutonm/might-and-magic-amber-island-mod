@@ -1,6 +1,6 @@
 --[[
 Description:    Mercenary Topics Template,
-Author:         Henrik Chukhran, 2022 - 2026
+Author:         Henrik Chukhran, 2022 - 2027
 ]]
 
 local A, B, C, D, E, F = 0, 1, 2, 3, 4, 5

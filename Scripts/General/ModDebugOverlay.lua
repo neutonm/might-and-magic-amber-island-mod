@@ -1,6 +1,6 @@
 --[[
 Description:    Debugging Overlay
-Author:         Henrik Chukhran, 2022 - 2026
+Author:         Henrik Chukhran, 2022 - 2027
 ]]
 
 -- Todo: refactor / find a better way to draw text in realtime
