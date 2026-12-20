@@ -28,7 +28,9 @@ local TXT   = Localize{
                 "\01265523The ring is gone.\01200000\n\n"..
                 "\"Thief!\" Michael shouts. \"After her!\"\n\n"..
                 "She bolts east, toward \01265523East Amber Island\01200000.",
-    [21]    = "Ha! Easy peasy. Come back to the inn whenever you fancy another arse-kicking!"
+    [21]    = "Ha! Easy peasy. Come back to the inn whenever you fancy another arse-kicking!",
+    [22]    = "Watchtower Cellar",
+    [23]    = "Enter the Watchtower Cellar"
 }
 table.copy(TXT, evt.str, true)
 Game.MapEvtLines.Count = 0
@@ -37,7 +39,7 @@ Game.MapEvtLines.Count = 0
 
 -- FACE GROUPS
 -- ID           DESCRIPTION
--- 42           (Warrior) Watchtower Cellarin Ruined tower
+-- 42           (Warrior) Watchtower Cellar in Ruined tower
 -- 123          (Warrior) Board bridge between port island and town
 -- 200          (Warrior) Invisible wall surrounding arena behind Chapman res
 
@@ -975,8 +977,8 @@ evt.map[166]         = function()
 end
 
 -- Warrior: Watchtower dungeon
-evt.hint[167]        = evt.str[1]
-evt.hint[168]        = evt.str[5]
+evt.hint[167]        = evt.str[22]
+evt.hint[168]        = evt.str[23]
 evt.map[168]         = function()
 
     -- Barnaby found new home! #1
