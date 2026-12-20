@@ -1229,9 +1229,10 @@ end
 
 -- Improve doors in D3D mode
 if mmver > 6 then
-	-- Bitmap-independant door UV calculation in D3D mode (was good for editor when it used to change textures)
-	u4[mm78(0x46F7C4, 0x46E2A5)] = 0xC0316690  -- xor ax,ax
-	u4[mm78(0x46F784, 0x46E265)] = 0xC0316690  -- xor ax,ax
+	-- Keep door UVs independent of bitmap dimensions. Assemble the four-byte
+	-- loads directly because writing 0xC0316690 via u4 can yield 0x7FFFFFFF.
+	mem.asmpatch(mm78(0x46F7C4, 0x46E2A5), 'mov ax, 0', 4)
+	mem.asmpatch(mm78(0x46F784, 0x46E265), 'mov ax, 0', 4)
 	-- Don't reset texture coordinates if Align* properties aren't set in D3D mode
 	mem.asmpatch(mm78(0x46F622, 0x46E103), [[
 		mov ecx, [ebx + 0x2C]  ; bits
