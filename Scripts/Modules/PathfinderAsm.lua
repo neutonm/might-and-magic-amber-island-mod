@@ -4236,6 +4236,28 @@ local function ExportMapDataBin(MapData)
 	return true
 end
 
+-- Only for the size-checked file records and the private expansion buffer.
+-- Avoid tracing MMExtension's per-field memory probes in these hot loops:
+-- on Box64 with LAA they can crash LuaJIT during outdoor map loading.
+local function BlockMapAccess(ctype, buffers)
+	local width = ffi.sizeof(ctype)
+	local ptr = ffi.typeof(ctype .. "*")
+	return setmetatable({}, {
+		__index = function(_, address)
+			if address < buffers.input or address + width > buffers.inputEnd then
+				assert(buffers.output and address >= buffers.output and address + width <= buffers.outputEnd,
+					"block-map read outside buffer")
+			end
+			return ffi.cast(ptr, bit.tobit(address))[0]
+		end,
+		__newindex = function(_, address, value)
+			assert(address >= buffers.output and address + width <= buffers.outputEnd,
+				"block-map write outside buffer")
+			ffi.cast(ptr, bit.tobit(address))[0] = value
+		end,
+	})
+end
+
 local function LoadMapDataBin()
 	local Path = GetOutdoorBlockMapPath()
 	local Props = BinMapDataProps
@@ -4263,6 +4285,11 @@ local function LoadMapDataBin()
 	end
 
 	local binptr = mem.topointer(bin)
+	-- Retain the backing string for the lifetime of the file pointers.
+	local buffers = {input = binptr, inputEnd = binptr + readsize, source = bin}
+	local u1, u2 = BlockMapAccess("uint8_t", buffers), BlockMapAccess("uint16_t", buffers)
+	local u4, i2 = BlockMapAccess("uint32_t", buffers), BlockMapAccess("int16_t", buffers)
+	local fields = {[mem.u4] = u4, [mem.i2] = i2}
 	local function ParseError(Message)
 		error(Message, 0)
 	end
@@ -4516,6 +4543,7 @@ local function LoadMapDataBin()
 	if not GeneralPtr or GeneralPtr == 0 then
 		return Reject("could not allocate " .. Meta.SpaceSize .. " bytes")
 	end
+	buffers.output, buffers.outputEnd = GeneralPtr, GeneralPtr + Meta.SpaceSize
 	mem.fill(GeneralPtr, Meta.SpaceSize, 0)
 	local ExtraPtr = GeneralPtr + Meta.GeneralSize
 	local GeneralPos = GeneralPtr
@@ -4561,7 +4589,8 @@ local function LoadMapDataBin()
 				Pointers.R = Pointers.R or GeneralPos
 				CurItemPtr = GeneralPos
 				for _, Prop in pairs(Props.fields.R) do
-					Prop.m[GeneralPos + Prop.offset] = Prop.m[SourcePtr + Prop.packed]
+					local field = fields[Prop.m]
+					field[GeneralPos + Prop.offset] = field[SourcePtr + Prop.packed]
 				end
 				GeneralPos = GeneralPos + Props.sizes.R
 
@@ -4569,7 +4598,7 @@ local function LoadMapDataBin()
 				local Prop = subTProps[CurConverter]
 				local CountProp = subTCountProps[CurConverter]
 				u4[CurItemPtr + Prop.offset] = ExtraPtr
-				CountProp.m[CurItemPtr + CountProp.offset] = Record.KeptCount
+				fields[CountProp.m][CurItemPtr + CountProp.offset] = Record.KeptCount
 				for Offset = 0, CurSize - 2, 2 do
 					local FacetId = u2[SourcePtr + Offset]
 					if not Meta.DegenerateFacets[FacetId] then
@@ -4676,17 +4705,17 @@ local function LoadMapDataBin()
 		return Reject(ExpandError)
 	end
 
-	local OldSpacePtr = u4[SpacePtr]
+	local OldSpacePtr = mem.u4[SpacePtr]
 	SetRoomLayout(true)
-	u4[SpacePtr] = GeneralPtr
-	u4[SpaceSizePtr] = Meta.SpaceSize
+	mem.u4[SpacePtr] = GeneralPtr
+	mem.u4[SpaceSizePtr] = Meta.SpaceSize
 	-- Publish every pointer in the same no-worker transaction before retiring
 	-- the old block.  LoadMapDataBin is a public API and may be called directly,
 	-- outside UpdatePointers.
-	u4[MapVertexesPtr] = Pointers.V
-	u4[MapFacetsPtr] = Pointers.F
-	u4[MapRoomsPtr] = Pointers.R
-	u4[MapFacetsCountPtr] = Meta.FacetCount
+	mem.u4[MapVertexesPtr] = Pointers.V
+	mem.u4[MapFacetsPtr] = Pointers.F
+	mem.u4[MapRoomsPtr] = Pointers.R
+	mem.u4[MapFacetsCountPtr] = Meta.FacetCount
 	if OldSpacePtr ~= 0 then
 		mem.free(OldSpacePtr)
 	end
