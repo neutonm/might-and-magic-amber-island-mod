@@ -14,8 +14,10 @@ local DEBUG_NEW_GAME_MAP    = "hub.blv"
 Game.TitleTrack             = 22
 Game.WinMapName             = "amber.odm"
 
--- MMerge Improved Pathfinding module
-Game.ImprovedPathfinding    = true
+-- MMerge pathfinding. Set to false and restart to use vanilla movement.
+if Game.ImprovedPathfinding == nil then
+    Game.ImprovedPathfinding = true
+end
 
 -- Correct left/right placement of local (world-positioned) sounds
 if Game.InvertLocalSoundPanning == nil then
