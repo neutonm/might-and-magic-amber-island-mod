@@ -4253,7 +4253,12 @@ local function BlockMapAccess(ctype, buffers)
 		__newindex = function(_, address, value)
 			assert(address >= buffers.output and address + width <= buffers.outputEnd,
 				"block-map write outside buffer")
-			ffi.cast(ptr, bit.tobit(address))[0] = value
+			-- Preserve high pointers in the expanded map on 32-bit LuaJIT.
+			if ctype == "uint32_t" then
+				ffi.cast("int32_t*", bit.tobit(address))[0] = bit.tobit(value)
+			else
+				ffi.cast(ptr, bit.tobit(address))[0] = value
+			end
 		end,
 	})
 end

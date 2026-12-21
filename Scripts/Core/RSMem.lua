@@ -71,6 +71,9 @@ local IsBadWritePtr = internal.IsBadWritePtr
 local GetHookSize = internal.GetHookSize or function()  return 5  end
 local GetInstructionSize = internal.GetInstructionSize
 local ffi = jit and require("ffi")
+-- Keep LAA addresses as int32 at the FFI boundary. Subtracting 2^32
+-- still leaves a double that compiled pointer casts can convert to NULL.
+local tobit = ffi and require("bit").tobit
 local TailLevel = (loadstring or load)("::a::") and 0 or 1
 
 local function nocallback(a)
@@ -535,16 +538,6 @@ _mem.r8 = memarr(6)
 _mem.r10 = memarr(7)
 
 if ffi then
-	-- In 32-bit D3D mode, LuaJIT can clamp a high LAA address to
-	-- 0x7FFFFFFF when casting a Lua number to a pointer. Pass the same
-	-- address bits as a signed value, only at the FFI boundary.
-	local function ffiAddress(a)
-		if a >= 0x80000000 then
-			return a - 0x100000000
-		end
-		return a
-	end
-
 	local function ffiarr(type)
 		local size, type = ffi.sizeof(type), type.."*"
 		local ptype = type:sub(1,3) == 'int' and 'u'..type or type
@@ -552,12 +545,17 @@ if ffi then
 		local function index(t, a)
 			a = assertnum(a, 2)
 			need_read(a, size, 2)
-			return ffi.cast(type, ffiAddress(a))[0]
+			return ffi.cast(type, tobit(a))[0]
 		end
 		local function newindex(t, a, v)
 			a = assertnum(a, 2)
+			-- Pointer values stored through i4/u4 can also exceed INT32_MAX.
+			-- Write their signed bit pattern to avoid saturation at 0x7FFFFFFF.
+			if ptype == "uint32_t*" and v >= 0x80000000 and v < 0x100000000 then
+				v = tobit(math_floor(v))
+			end
 			local a1, a2 = Protect(a, size)
-			ffi.cast(v < 0 and ntype or ptype, ffiAddress(a))[0] = v
+			ffi.cast(v < 0 and ntype or ptype, tobit(a))[0] = v
 			Unprotect(a1, a2)
 		end
 		return setmetatable({}, {__index = index, __newindex = newindex})
@@ -573,7 +571,7 @@ if ffi then
 			getmetatable(t).__index = function(t, a)
 				a = assertnum(a, 2)
 				need_read(a, 8, 2)
-				return tonumber(ffi.cast(type, ffiAddress(a))[0])
+				return tonumber(ffi.cast(type, tobit(a))[0])
 			end
 		end
 	end
