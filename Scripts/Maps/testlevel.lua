@@ -854,11 +854,24 @@ Fountain(123, 122,     "amberCastle13")
 -- @todo trigger not set
 evt.hint[88]        = ModTxt.CLeaveDungeon
 evt.map[88]         = function()
+
+    local mx    = 19042
+    local my    = 21122
+    local mz    = 113
+    local md    = 232
+
+    if IsWarrior() then
+        mx      = 8814
+        my      = 19692
+        mz      = 878
+        md      = 0
+    end
+
     evt.MoveToMap{
-        X           = 19042,
-        Y           = 21122,
-        Z           = 113,
-        Direction   = 232,
+        X           = mx,
+        Y           = my,
+        Z           = mz,
+        Direction   = md,
         LookAngle   = 0,
         SpeedZ      = 0,
         HouseId     = 0,
