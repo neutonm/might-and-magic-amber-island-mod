@@ -535,6 +535,16 @@ _mem.r8 = memarr(6)
 _mem.r10 = memarr(7)
 
 if ffi then
+	-- In 32-bit D3D mode, LuaJIT can clamp a high LAA address to
+	-- 0x7FFFFFFF when casting a Lua number to a pointer. Pass the same
+	-- address bits as a signed value, only at the FFI boundary.
+	local function ffiAddress(a)
+		if a >= 0x80000000 then
+			return a - 0x100000000
+		end
+		return a
+	end
+
 	local function ffiarr(type)
 		local size, type = ffi.sizeof(type), type.."*"
 		local ptype = type:sub(1,3) == 'int' and 'u'..type or type
@@ -542,12 +552,12 @@ if ffi then
 		local function index(t, a)
 			a = assertnum(a, 2)
 			need_read(a, size, 2)
-			return ffi.cast(type, a)[0]
+			return ffi.cast(type, ffiAddress(a))[0]
 		end
 		local function newindex(t, a, v)
 			a = assertnum(a, 2)
 			local a1, a2 = Protect(a, size)
-			ffi.cast(v < 0 and ntype or ptype, a)[0] = v
+			ffi.cast(v < 0 and ntype or ptype, ffiAddress(a))[0] = v
 			Unprotect(a1, a2)
 		end
 		return setmetatable({}, {__index = index, __newindex = newindex})
@@ -563,7 +573,7 @@ if ffi then
 			getmetatable(t).__index = function(t, a)
 				a = assertnum(a, 2)
 				need_read(a, 8, 2)
-				return tonumber(ffi.cast(type, a)[0])
+				return tonumber(ffi.cast(type, ffiAddress(a))[0])
 			end
 		end
 	end
