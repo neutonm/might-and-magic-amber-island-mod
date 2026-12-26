@@ -5,6 +5,10 @@ Author:         Henrik Chukhran, 2022 - 2027
 
 -- @todo make a list of travel points and use them instead of MoveTo with magic number arguments
 
+------------------------------------------------------------------------------
+-- VARS
+------------------------------------------------------------------------------
+
 -- DEBUG MODE (MOD)
 Game.Debug                  = Game.Debug or false
 local NEW_GAME_MAP          = "amber.odm"
@@ -24,6 +28,24 @@ if Game.InvertLocalSoundPanning == nil then
     Game.InvertLocalSoundPanning = true
 end
 
+------------------------------------------------------------------------------
+-- LOCALS
+------------------------------------------------------------------------------
+
+local function ClearEmeraldIslandQuests()
+    for i = 1, 6 do
+        Party.QBits[i] = false
+    end
+end
+
+local function NewGameDifficulty()
+    return internal.PendingNewGameDifficulty or Game.SelectedDifficulty
+end
+
+------------------------------------------------------------------------------
+-- EVENTS
+------------------------------------------------------------------------------
+
 function events.MenuAction(t)
 
     if t.Action == 54 then
@@ -39,6 +61,24 @@ function events.Action(t)
 end
 
 function events.NewGameMap(t)
+
+    -- NOTE: MM7 writes party.bin before BeforeNewGameAutosave inits vars
+    ClearEmeraldIslandQuests()
+    if NewGameDifficulty() == 1 then
+        Party.Gold = 0
+        Party.Food = 2
+        for p = 0, Party.Count - 1 do
+            local player = Party[p]
+            mem.fill(player.Inventory)
+            mem.fill(player.EquippedItems)
+            mem.fill(player.Items)
+        end
+    end
+
+    if Game.Debug == true then
+        Party.Gold = 99999
+        Party.Food = 100
+    end
 
     -- Start location
     if Game.NewGameMap == NEW_GAME_MAP then
@@ -79,6 +119,11 @@ function events.DeathMap(t)
 end
 
 function events.BeforeLoadMap(WasInGame, WasLoaded)
+
+    -- Older starting autosaves still contain the six vanilla quests
+    if WasLoaded then
+        ClearEmeraldIslandQuests()
+    end
 
     -- @todo temp fix, figure out why HostileType isn't set
     -- LocalMonstersTxt()
@@ -138,7 +183,7 @@ end
 function events.BeforeNewGameAutosave()
 
     -- Difficulty
-    vars.Difficulty = internal.PendingNewGameDifficulty or Game.SelectedDifficulty
+    vars.Difficulty = NewGameDifficulty()
     internal.PendingNewGameDifficulty = nil
 
     -- Amber Island Variables
@@ -197,19 +242,6 @@ function events.BeforeNewGameAutosave()
     -- Warrior mode startup adjustments
     if IsWarrior() then
 
-        -- No stuff
-        Party.Gold         = 0
-        Party.Food         = 2
-
-        -- Clear inventory
-        for id = 0, 1024 do
-            for p = 0, Party.Count - 1 do
-                if evt[p].Cmp("Inventory", id) then
-                evt[p].Sub("Inventory", id)
-                end
-            end
-        end
-
         -- Whoops, shop owners are discriminating against adventurers
         vars.MiscAmberIsland.ClosedShops = true
 
@@ -221,8 +253,6 @@ function events.BeforeNewGameAutosave()
 
     -- Debug mode essentials
     if Game.Debug == true then
-        Party.Gold = 99999
-        Party.Food = 100
         vars.MiscGlobal.DebugGodPending = true
     end
 
@@ -240,9 +270,4 @@ function events.BeforeNewGameAutosave()
     -- Move NPCs
     evt.MoveNPC(447,248)
     evt.MoveNPC(449,248)
-
-    -- Clear emerald island quests
-    for i = 1, 6 do
-        Party.QBits[i] = false
-    end
 end
