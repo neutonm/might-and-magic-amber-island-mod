@@ -108,9 +108,11 @@ function events.ScriptsLoaded()
 		
 	else
 
+		-- Pass the output register explicitly. Under Box64, FASM can misread
+		-- the empty REGOUT check and assemble an operand with no register.
 		local CodeBW = c[[
 			savereg edx, ecx
-			%GetPtrBW% eax, 0x261600
+			%GetPtrBW% eax, 0x261600, eax
 		]]
 		
 		mem.asmpatch(mmv(nil, 0x440DC0, 0x43DD0C), CodeBW)
