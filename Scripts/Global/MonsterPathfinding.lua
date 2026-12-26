@@ -1025,8 +1025,15 @@ local function StuckCheck(MonId, Monster)
 end
 
 local function MonsterNeedsProcessing(Mon, MonId)
-	local result = true
-	if not (Mon.Active and Mon.HP > 0) then
+	if not Mon.Active or Mon.HP <= 0 then
+		return false
+	end
+
+	-- Most active monsters aren't pursuing a target. Check their state before
+	-- looking up scripted actors or reading both sets of coordinates.
+	local state = Mon.AIState
+	if state ~= const.AIState.Pursue and not
+			((state == const.AIState.Active or state == const.AIState.MeleeAttack) and Mon.ShowAsHostile) then
 		return false
 	end
 
@@ -1035,17 +1042,9 @@ local function MonsterNeedsProcessing(Mon, MonId)
 	end
 
 	if IsOutdoor then
-		result = Mon.Fly == 0 and GetDist2(Mon, Party) < 12000
-	else
-		if Mon.Fly == 1 then
-			result = GetDist2(Mon, Party) < 6000
-		else
-			result = GetDist2(Mon, Party) < 12000
-		end
+		return Mon.Fly == 0 and GetDist2(Mon, Party) < 12000
 	end
-	return result and (Mon.AIState == const.AIState.Pursue
-		or (Mon.ShowAsHostile and (Mon.AIState == const.AIState.Active
-			or Mon.AIState == const.AIState.MeleeAttack)))
+	return GetDist2(Mon, Party) < (Mon.Fly == 1 and 6000 or 12000)
 end
 
 local NextMon = 0
@@ -1059,19 +1058,16 @@ local function ProcessNextMon()
 	end
 
 	local Target, TargetRef, Monster, MonWay
-	local count = 0
-	if NextMon >= Map.Monsters.count then
+	local monsters = Map.Monsters
+	local count = monsters.count
+	if NextMon >= count then
 		NextMon = 0
 	end
 
-	for MonId = NextMon, Map.Monsters.count - 1 do
-		if count > 20 then
-			break
-		end
-
-		count = count + 1
+	-- Keep the original budget of 21 consecutive monsters per tick.
+	for MonId = NextMon, min(count - 1, NextMon + 20) do
 		NextMon = MonId + 1
-		Monster = Map.Monsters[MonId]
+		Monster = monsters[MonId]
 
 		if MonsterNeedsProcessing(Monster, MonId) then
 
@@ -1203,14 +1199,16 @@ local function PositionCheck()
 		return
 	end
 
-	local Monster
+	if not next(MonsterWays) then return end
+	local monsters = Map.Monsters
+	local count = monsters.count
 	for k,v in pairs(MonsterWays) do
-		if k >= Map.Monsters.count then
+		if k >= count then
 			MonsterWays[k] = nil
 			return
 		end
-		Monster = Map.Monsters[k]
-		if not v.TargetInSight and v.WayMap and v.Size > 0 and MonsterNeedsProcessing(Monster, k) then
+		local Monster = not v.TargetInSight and v.WayMap and v.Size > 0 and monsters[k]
+		if Monster and MonsterNeedsProcessing(Monster, k) then
 			local WayPoint = v.WayMap[v.Step]
 			if WayPoint then
 				Monster.Direction = DirectionToPoint(WayPoint, Monster)
