@@ -132,7 +132,7 @@ Quest{
                         "residence. This is significant progress.\n\nWe must press our advantage. The butler, "..
                         "already in our custody, could hold the key to Magnus's hideout. \01265523Interrogate "..
                         "him\01200000. He may reveal the information we need to advance our pursuit. You can "..
-                        "find him in the town \01265523jail\01200000.",
+                        "find him in the \01265523town tower\01200000, which serves as our jail.",
         Done        =   "You were so close to capturing him. It's unfortunate he escaped at the last moment."..
                         "\n\nNevertheless, you've outdone all others in this pursuit, and now we have a "..
                         "definitive lead. He's taken refuge in \01265523Castle Amber!\01200000"..
@@ -142,7 +142,7 @@ Quest{
         Undone      =   "Time is of the essence. With the information we have on Magnus's location, we must "..
                         "act swiftly and \01265523capture him\01200000 before he slips away again.\n\n"..
                         "\01265523Interrogate Barnaby Whitfield\01200000, Archmage's butler. He may reveal the information we need to advance our pursuit. You can "..
-                        "find him in the town \01265523jail\01200000.",
+                        "find him in the \01265523town tower\01200000, which serves as our jail.",
         Quest       =   "\"Story: Secret Hideout\"\nMayor Maximus, Amber Island, Town Hall\n\nHunt down "..
                         "Magnus in his secret hideout. Use the teleportation platform near the knight's camp "..
                         "in the swamp to get there.",
