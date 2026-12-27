@@ -181,7 +181,7 @@
 179	Arbiter Good Town	0		0
 180	Arbiter Evil Town	0		0
 181	Necromancer Throne Room Empty	0	Throne	0
-182		0		0
+182	Amber Oak Hill Cottage	0	Dungeon Ent	0
 183		0		0
 184		0		0
 185		0		0
