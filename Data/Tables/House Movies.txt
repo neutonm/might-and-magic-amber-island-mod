@@ -182,8 +182,8 @@
 180	Arbiter Evil Town	0		0
 181	Necromancer Throne Room Empty	0	Throne	0
 182	Amber Oak Hill Cottage	0	Dungeon Ent	0
-183		0		0
-184		0		0
+183	Amber Archmage Residence	0	Dungeon Ent	0
+184	Amber Castle Amber	0	Dungeon Ent	0
 185		0		0
 186	Boat01	0		53
 187		0	Boats	0
