@@ -184,12 +184,12 @@
 182	Amber Oak Hill Cottage	0	Dungeon Ent	0
 183	Amber Archmage Residence	0	Dungeon Ent	0
 184	Amber Castle Amber	0	Dungeon Ent	0
-185		0		0
+185	Amber Abandoned Mines	0	Dungeon Ent	0
 186	Boat01	0		53
 187		0	Boats	0
 188		0	Boats	0
 189		0	Boats	0
-190		0		0
+190	Amber Secret Hideout	0	Dungeon Ent	0
 191	Arbiter Room Neutral	0		0
 192	Out02 Castle Harmondy Abandoned	0	Dungeon Ent	0
 193	Human Temple02	939	Temple	27
