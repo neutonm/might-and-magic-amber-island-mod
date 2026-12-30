@@ -157,8 +157,8 @@
 155		0	Dungeon Ent	0
 156	Out12 Colony Zod	0	Dungeon Ent	0
 157	Out12 Connecting Tunnel Cave #1	0	Dungeon Ent	0
-158		0	Dungeon Ent	0
-159		0	Dungeon Ent	0
+158	Amber Watchtower Cellar	0	Dungeon Ent	0
+159	Amber Apple Cave	0	Dungeon Ent	0
 160	Out13 Mercenary Guild	0	Dungeon Ent	0
 161	Out13 Tidewater Caverns	0	Dungeon Ent	0
 162	Out13 Wine Cellar	0	Dungeon Ent	0
