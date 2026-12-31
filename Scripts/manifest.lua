@@ -4,8 +4,8 @@
 return {
     name    = "Amber Island",
     game    = "mm7",
-    version = "v1.1.2",
+    version = "v1.1.3",
     author  = "Henrik Chukhran",
     website = "https://mightandmagicmod.com",
-    updated = "26.12.2026"
+    updated = "01.01.2027"
 }
